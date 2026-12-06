@@ -14,7 +14,7 @@ Licensed under the GNU Free Documentation License v1.3 or later.
 See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
 -->
   <title id="boundary-title">The airlock boundary</title>
-  <desc id="boundary-desc">A diagram of the host on the left and the Agent Airlock container on the right. The container reaches the git folder and the local model server. It cannot reach the rest of the host.</desc>
+  <desc id="boundary-desc">A diagram of the host on the left and the Agent Airlock container on the right. The container reaches the git folder and the local model server. The rest of the host's files and processes are blocked.</desc>
   <style>
     .panel { fill: #0E1829; }
     .card { fill: #16223A; stroke: #5C7196; stroke-width: 2; }
@@ -50,7 +50,7 @@ See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license inf
   <text class="t" x="66" y="380">Everything else on the host</text>
   <text class="s" x="66" y="406">Home folder, SSH keys, cloud tokens,</text>
   <text class="s" x="66" y="428">browser profiles, system packages,</text>
-  <text class="s" x="66" y="450">and other running programs</text>
+  <text class="s" x="66" y="450">and the host's own processes</text>
   <text class="s" x="66" y="474" fill="#C9A0FF">Never mounted into the container</text>
   <text class="glyph" x="370" y="386" text-anchor="middle" fill="#C9A0FF">✕</text>
 

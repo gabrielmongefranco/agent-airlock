@@ -336,6 +336,7 @@ h1 {
 }
 .code-card code { color: var(--text); }
 .copy-status { font-weight: 600; color: var(--accent); }
+.note { color: var(--muted); font-size: 0.97rem; margin-top: 0.75rem; }
 
 /* ### Sections ### */
 main section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
@@ -548,8 +549,9 @@ footer {
           Claude Code and Codex do their work inside a container. They read and write
           one folder on your computer, <code>~/git</code>, and they can call the AI
           models running on your own machine. The rest of your computer is never
-          mounted into the container: not your home folder, not your keys, not your
-          browser profiles, and not the other programs you have running.
+          mounted into the container: not your home folder, not your keys, and not
+          your browser profiles. The container cannot see the programs you have
+          running either, though it can still call the ones that listen on a port.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/gabrielmongefranco/agent-airlock/releases/latest">Download the latest release</a>
@@ -558,7 +560,7 @@ footer {
 
         <div class="code-card">
           <div class="code-head">
-            <span id="install-label">Install on Linux, WSL2, or macOS</span>
+            <span id="install-label">Install on Linux or WSL2</span>
             <button class="btn" type="button" id="copy-install" aria-describedby="install-label">
               <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               Copy
@@ -568,6 +570,8 @@ footer {
 cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
         </div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <p class="note">On macOS, run the same two commands without <code>--gui</code>. That flag
+          needs a Wayland display, so the launcher turns it down on any other system.</p>
       </div>
 
       <div class="hero-art">
@@ -633,10 +637,17 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
         The airlock moves the agent into a rootless container that mounts a single
         folder, so the agent has your permissions over that folder and nothing else.
       </p>
+      <p>
+        The boundary covers files and processes. It does not close the network. The
+        container is given a route to your computer's own loopback address, because
+        that is how the agents reach your local model server, and any other service
+        listening there answers the same way. Treat a service on your computer as
+        reachable from the container.
+      </p>
 
       <figure>
         <img src="images/agent-airlock-boundary.svg" width="960" height="540"
-             alt="Your computer on the left, the Agent Airlock container on the right. Arrows connect the container to the git folder and to the local AI model server. A crossed-out line marks everything else on the host as blocked.">
+             alt="Your computer on the left, the Agent Airlock container on the right. Arrows connect the container to the git folder and to the local AI model server. A crossed-out line marks the rest of the host's files and processes as blocked.">
         <figcaption>The container reads and writes your code, and it calls your local model server. Nothing else on your computer is mounted into it.</figcaption>
         <details>
           <summary>Text description of the boundary diagram</summary>
@@ -644,7 +655,7 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
           <ul>
             <li>Your code in <code>~/git</code>, which the container can read and write, with files still owned by you.</li>
             <li>Your local AI model server, which the container can call. Your graphics card stays outside.</li>
-            <li>Everything else, which is blocked: your home folder, SSH keys, cloud tokens, browser profiles, system packages, and other running programs.</li>
+            <li>Everything else, which is blocked: your home folder, SSH keys, cloud tokens, browser profiles, system packages, and the host's own processes. Services listening on your computer are the exception, because they answer over the network.</li>
           </ul>
           <p>The right side is the Agent Airlock container. It holds Claude Code and Codex as command-line tools and as VS Code extensions, VS Code itself with its extensions, MCP servers and test servers on ports 4000 to 4010, and every tool the agents install with apt, npm, pipx, go, or luarocks.</p>
         </details>
@@ -688,12 +699,12 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
 
       <figure>
         <img src="images/agent-airlock-comparison.svg" width="960" height="520"
-             alt="Two columns. On a plain machine, the home folder, SSH keys and tokens, browser profiles, system packages, and other programs are all marked open. In the airlock, the git folder and local AI models are marked allowed, and the rest is marked blocked.">
+             alt="Two columns. On a plain machine, the home folder, SSH keys and tokens, browser profiles, system packages, and other programs are all marked open. In the airlock, the git folder and local AI models are marked allowed, and the rest of the files, the keys and profiles, and the host's processes and packages are marked blocked.">
         <figcaption>Each row is labeled Allowed or Blocked, so the comparison does not depend on color.</figcaption>
         <details>
           <summary>Text description of the comparison diagram</summary>
           <p>An agent on a plain machine has all of these open to it: your whole home folder, SSH keys and cloud tokens, browser profiles and mail, system packages, and every other program running.</p>
-          <p>The same agent in the airlock is allowed two of them: your code in <code>~/git</code>, and your local AI models. The rest of your files, your keys, tokens and profiles, and your host and its programs are blocked.</p>
+          <p>The same agent in the airlock is allowed two of them: your code in <code>~/git</code>, and your local AI models. The rest of your files, your keys, tokens and profiles, and your computer's processes and packages are blocked. Services listening on your computer answer over the network, so they are not blocked.</p>
         </details>
       </figure>
     </div>
@@ -746,6 +757,7 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
       <ul class="limits">
         <li><strong>Codex runs with full access inside the container.</strong> Its own sandbox cannot start in a rootless container, so the container is its only boundary.</li>
         <li><strong>Files under <code>~/git</code> are a way out.</strong> Agents can write git hooks and build scripts, and your computer runs those if you run git or a build there. Run git for these projects inside the airlock.</li>
+        <li><strong>Services on your computer answer the container.</strong> The launcher maps your loopback address into the container so the agents can reach your local model server. A database or an admin panel listening on your computer answers that way too, and no port list narrows it.</li>
         <li><strong>The internet is open by default.</strong> Claude Code adds a list of allowed domains for its own shell commands. That list is matched on host names, so it keeps an agent from wandering off and does not stop a determined attempt to send data out.</li>
         <li><strong>The container is not a virtual machine.</strong> It fits agents working on code you already trust. Use a virtual machine for code you believe to be hostile.</li>
       </ul>

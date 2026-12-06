@@ -14,7 +14,7 @@ Licensed under the GNU Free Documentation License v1.3 or later.
 See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
 -->
   <title id="comparison-title">An agent on a plain machine compared with an agent in the airlock</title>
-  <desc id="comparison-desc">Two columns. On a plain machine the agent reaches your whole home folder, SSH keys, cloud tokens and system packages. In the airlock it reaches your git folder and your local model server, and nothing else on the host.</desc>
+  <desc id="comparison-desc">Two columns. On a plain machine the agent reaches your whole home folder, SSH keys, cloud tokens and system packages. In the airlock it reaches your git folder and your local model server, while the rest of your files, your keys and profiles, and the host's processes and packages are blocked.</desc>
   <style>
     .panel { fill: #0E1829; }
     .col-plain { fill: #1C1A2C; stroke: #8E8AA8; stroke-width: 2; }
@@ -93,7 +93,7 @@ See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license inf
   </g>
   <g>
     <rect class="row-blocked" x="526" y="388" width="382" height="56" rx="10"/>
-    <text class="t" x="562" y="423">Your host and its programs</text>
+    <text class="t" x="562" y="423">Host processes and packages</text>
     <text class="glyph" x="544" y="424" text-anchor="middle" fill="#C9A0FF">✕</text>
     <text class="state-blocked" x="884" y="422" text-anchor="end">Blocked</text>
   </g>
