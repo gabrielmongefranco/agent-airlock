@@ -30,7 +30,7 @@ Start with the guide that matches your task and follow the project instructions.
 
 ### Additional resources
 
-- [Project home page](https://gabrielmongefranco.github.io/agent-airlock/): the overview, the setup steps, and the download link.
+- [Project home page](https://dev.mongefranco.com/agent-airlock/): the overview, the setup steps, and the download link.
 - [Project instructions](../AGENTS.md)
 - [Skills index](../SKILLS.md)
 
