@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="boundary-title boundary-desc">
+<!--
+This file is part of Agent Airlock™
+images/agent-airlock-boundary.svg
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Shows what the container can reach on the host and what it cannot.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+Licensed under the GNU Free Documentation License v1.3 or later.
+See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
+-->
+  <title id="boundary-title">The airlock boundary</title>
+  <desc id="boundary-desc">A diagram of the host on the left and the Agent Airlock container on the right. The container reaches the git folder and the local model server. The rest of the host's files and processes are blocked.</desc>
+  <style>
+    .panel { fill: #0E1829; }
+    .card { fill: #16223A; stroke: #5C7196; stroke-width: 2; }
+    .card-open { fill: #16223A; stroke: #4FD1E5; stroke-width: 2; }
+    .card-blocked { fill: #1C1A2C; stroke: #8E8AA8; stroke-width: 2; stroke-dasharray: 7 5; }
+    .h { font: 700 21px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; }
+    .t { font: 400 17px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #E8EEF9; }
+    .s { font: 400 14px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #BDC9DE; }
+    .tag { font: 700 14px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #0A1020; }
+    .flow { stroke: #4FD1E5; stroke-width: 3; fill: none; }
+    .flow-blocked { stroke: #C9A0FF; stroke-width: 3; fill: none; stroke-dasharray: 8 6; }
+    .glyph { font: 700 19px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  </style>
+
+  <rect class="panel" width="960" height="540" rx="18"/>
+
+  <!-- Host side -->
+  <rect x="26" y="62" width="400" height="446" rx="16" fill="#101C30" stroke="#5C7196" stroke-width="2"/>
+  <text class="h" x="46" y="98">Your computer</text>
+  <text class="s" x="46" y="122">Linux, Windows with WSL2, or macOS</text>
+
+  <rect class="card-open" x="46" y="142" width="360" height="86" rx="12"/>
+  <text class="t" x="66" y="176">Your code in ~/git</text>
+  <text class="s" x="66" y="202">Read and write, files stay yours</text>
+  <text class="glyph" x="370" y="182" text-anchor="middle" fill="#4FD1E5">✓</text>
+
+  <rect class="card-open" x="46" y="244" width="360" height="86" rx="12"/>
+  <text class="t" x="66" y="278">Local AI model server</text>
+  <text class="s" x="66" y="304">Your GPU never enters the container</text>
+  <text class="glyph" x="370" y="284" text-anchor="middle" fill="#4FD1E5">✓</text>
+
+  <rect class="card-blocked" x="46" y="346" width="360" height="142" rx="12"/>
+  <text class="t" x="66" y="380">Everything else on the host</text>
+  <text class="s" x="66" y="406">Home folder, SSH keys, cloud tokens,</text>
+  <text class="s" x="66" y="428">browser profiles, system packages,</text>
+  <text class="s" x="66" y="450">and the host's own processes</text>
+  <text class="s" x="66" y="474" fill="#C9A0FF">Never mounted into the container</text>
+  <text class="glyph" x="370" y="386" text-anchor="middle" fill="#C9A0FF">✕</text>
+
+  <!-- Arrows -->
+  <path class="flow" d="M414 185 H520" marker-end="url(#arrow-open)"/>
+  <path class="flow" d="M414 287 H520" marker-end="url(#arrow-open)"/>
+  <path class="flow-blocked" d="M414 400 H500"/>
+  <g>
+    <line x1="494" y1="384" x2="526" y2="416" stroke="#C9A0FF" stroke-width="4" stroke-linecap="round"/>
+    <line x1="526" y1="384" x2="494" y2="416" stroke="#C9A0FF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4FD1E5"/>
+    </marker>
+  </defs>
+
+  <!-- Container side -->
+  <rect x="546" y="62" width="388" height="446" rx="16" fill="#0C2030" stroke="#4FD1E5" stroke-width="3"/>
+  <rect x="566" y="34" width="190" height="34" rx="17" fill="#4FD1E5"/>
+  <text class="tag" x="661" y="56" text-anchor="middle">Agent Airlock</text>
+  <text class="h" x="566" y="104">Inside the container</text>
+  <text class="s" x="566" y="128">One rootless podman container</text>
+
+  <rect class="card" x="566" y="148" width="348" height="72" rx="12"/>
+  <text class="t" x="586" y="178">Claude Code and Codex</text>
+  <text class="s" x="586" y="202">Command-line tools and VS Code extensions</text>
+
+  <rect class="card" x="566" y="232" width="348" height="72" rx="12"/>
+  <text class="t" x="586" y="262">VS Code and its extensions</text>
+  <text class="s" x="586" y="286">Drawn on your screen, running in here</text>
+
+  <rect class="card" x="566" y="316" width="348" height="72" rx="12"/>
+  <text class="t" x="586" y="346">MCP servers and test servers</text>
+  <text class="s" x="586" y="370">Ports 4000 to 4010 open in your browser</text>
+
+  <rect class="card" x="566" y="400" width="348" height="88" rx="12"/>
+  <text class="t" x="586" y="430">Tools the agents install</text>
+  <text class="s" x="586" y="454">apt, npm, pipx, go, and luarocks packages</text>
+  <text class="s" x="586" y="476">all stay in here</text>
+</svg>
