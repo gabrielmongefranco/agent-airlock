@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="comparison-title comparison-desc">
+<!--
+This file is part of Agent Airlock™
+images/agent-airlock-comparison.svg
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Compares what an agent can reach on a plain machine and inside the airlock.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+Licensed under the GNU Free Documentation License v1.3 or later.
+See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
+-->
+  <title id="comparison-title">An agent on a plain machine compared with an agent in the airlock</title>
+  <desc id="comparison-desc">Two columns. On a plain machine the agent reaches your whole home folder, SSH keys, cloud tokens and system packages. In the airlock it reaches your git folder and your local model server, and nothing else on the host.</desc>
+  <style>
+    .panel { fill: #0E1829; }
+    .col-plain { fill: #1C1A2C; stroke: #8E8AA8; stroke-width: 2; }
+    .col-safe { fill: #0C2030; stroke: #4FD1E5; stroke-width: 3; }
+    .row-open { fill: #16223A; stroke: #4FD1E5; stroke-width: 2; }
+    .row-blocked { fill: #171527; stroke: #8E8AA8; stroke-width: 2; stroke-dasharray: 7 5; }
+    .h { font: 700 22px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; }
+    .lead { font: 400 15px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #BDC9DE; }
+    .t { font: 400 17px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #E8EEF9; }
+    .state-open { font: 700 14px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #4FD1E5; }
+    .state-blocked { font: 700 14px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #C9A0FF; }
+    .glyph { font: 700 18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  </style>
+
+  <rect class="panel" width="960" height="520" rx="18"/>
+
+  <!-- Left column: plain machine -->
+  <rect class="col-plain" x="26" y="26" width="434" height="468" rx="16"/>
+  <text class="h" x="52" y="68">An agent on a plain machine</text>
+  <text class="lead" x="52" y="94">Every path below is open to it.</text>
+
+  <g>
+    <rect class="row-blocked" x="52" y="116" width="382" height="56" rx="10" fill="#241F33"/>
+    <text class="t" x="76" y="151">Your whole home folder</text>
+    <text class="state-blocked" x="410" y="150" text-anchor="end">Open</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="52" y="184" width="382" height="56" rx="10" fill="#241F33"/>
+    <text class="t" x="76" y="219">SSH keys and cloud tokens</text>
+    <text class="state-blocked" x="410" y="218" text-anchor="end">Open</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="52" y="252" width="382" height="56" rx="10" fill="#241F33"/>
+    <text class="t" x="76" y="287">Browser profiles and mail</text>
+    <text class="state-blocked" x="410" y="286" text-anchor="end">Open</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="52" y="320" width="382" height="56" rx="10" fill="#241F33"/>
+    <text class="t" x="76" y="355">System packages</text>
+    <text class="state-blocked" x="410" y="354" text-anchor="end">Open</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="52" y="388" width="382" height="56" rx="10" fill="#241F33"/>
+    <text class="t" x="76" y="423">Every other program running</text>
+    <text class="state-blocked" x="410" y="422" text-anchor="end">Open</text>
+  </g>
+
+  <!-- Right column: airlock -->
+  <rect class="col-safe" x="500" y="26" width="434" height="468" rx="16"/>
+  <text class="h" x="526" y="68">The same agent in the airlock</text>
+  <text class="lead" x="526" y="94">Two ways out: your code and your local models.</text>
+
+  <g>
+    <rect class="row-open" x="526" y="116" width="382" height="56" rx="10"/>
+    <text class="t" x="562" y="151">Your code in ~/git</text>
+    <text class="glyph" x="544" y="152" text-anchor="middle" fill="#4FD1E5">✓</text>
+    <text class="state-open" x="884" y="150" text-anchor="end">Allowed</text>
+  </g>
+  <g>
+    <rect class="row-open" x="526" y="184" width="382" height="56" rx="10"/>
+    <text class="t" x="562" y="219">Your local AI models</text>
+    <text class="glyph" x="544" y="220" text-anchor="middle" fill="#4FD1E5">✓</text>
+    <text class="state-open" x="884" y="218" text-anchor="end">Allowed</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="526" y="252" width="382" height="56" rx="10"/>
+    <text class="t" x="562" y="287">The rest of your files</text>
+    <text class="glyph" x="544" y="288" text-anchor="middle" fill="#C9A0FF">✕</text>
+    <text class="state-blocked" x="884" y="286" text-anchor="end">Blocked</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="526" y="320" width="382" height="56" rx="10"/>
+    <text class="t" x="562" y="355">Keys, tokens, and profiles</text>
+    <text class="glyph" x="544" y="356" text-anchor="middle" fill="#C9A0FF">✕</text>
+    <text class="state-blocked" x="884" y="354" text-anchor="end">Blocked</text>
+  </g>
+  <g>
+    <rect class="row-blocked" x="526" y="388" width="382" height="56" rx="10"/>
+    <text class="t" x="562" y="423">Your host and its programs</text>
+    <text class="glyph" x="544" y="424" text-anchor="middle" fill="#C9A0FF">✕</text>
+    <text class="state-blocked" x="884" y="422" text-anchor="end">Blocked</text>
+  </g>
+</svg>

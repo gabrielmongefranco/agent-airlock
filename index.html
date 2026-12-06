@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<!--
+This file is part of Agent Airlock™
+index.html
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Project home page served by GitHub Pages. Introduces the airlock,
+         shows the boundary, the setup commands, and the limits, and links to
+         the release, the documentation, and the repository.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+Licensed under the GNU Free Documentation License v1.3 or later.
+See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
+
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Airlock™ — a container for AI coding agents</title>
+<meta name="description" content="Agent Airlock is a rootless podman container that holds Claude Code and Codex. The agents reach one folder on your computer and your local AI models, and nothing else.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A1020">
+<link rel="canonical" href="https://gabrielmongefranco.github.io/agent-airlock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Airlock™ — a container for AI coding agents">
+<meta property="og:description" content="Claude Code and Codex, held in a rootless podman container. They reach one folder on your computer and your local AI models, and nothing else.">
+<meta property="og:url" content="https://gabrielmongefranco.github.io/agent-airlock/">
+<meta property="og:image" content="https://raw.githubusercontent.com/gabrielmongefranco/agent-airlock/main/images/Repo-preview.png">
+<meta property="og:image:alt" content="VS Code running inside the Agent Airlock container, with the agents open beside the project files.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM0BWSCDB8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZM0BWSCDB8');
+</script>
+<style>
+/* ### Design tokens ### */
+:root {
+  color-scheme: dark light;
+  --bg: #0A1020;
+  --bg-deep: #070C18;
+  --surface: #111A2D;
+  --surface-2: #16223A;
+  --text: #E8EEF9;
+  --muted: #C7D3E6;
+  --accent: #7FE3F2;
+  --accent-ink: #06202A;
+  --violet: #C9A0FF;
+  --border: #8FA3C0;
+  --focus: #FFD166;
+  --wash-1: 18%;
+  --wash-2: 16%;
+  --wash-aurora: 22%;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --radius: 16px;
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F6F8FC;
+    --bg-deep: #E9EEF7;
+    --surface: #FFFFFF;
+    --surface-2: #EFF3FA;
+    --text: #0F1A2B;
+    --muted: #3B4A61;
+    --accent: #0B5460;
+    --accent-ink: #FFFFFF;
+    --violet: #5B3A9B;
+    --border: #5A6B82;
+    --focus: #A33F00;
+    --wash-1: 14%;
+    --wash-2: 12%;
+    --wash-aurora: 16%;
+    --shadow: 0 12px 30px rgba(15, 26, 43, 0.12);
+  }
+}
+
+/* ### Base layout ### */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+p, li { max-width: var(--measure); }
+p, li, td, th, figcaption, caption { overflow-wrap: break-word; }
+.cite a, .lede code { overflow-wrap: anywhere; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  border-radius: 0 0 10px 10px;
+  text-decoration: none;
+  transition: top 120ms ease-in;
+}
+.skip-link:focus { top: 0; }
+
+/* ### Top bar ### */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-block: 0.65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  text-decoration: none;
+  margin-inline-end: auto;
+  padding: 0.35rem 0.25rem;
+}
+.brand .mark { width: 38px; height: 38px; flex: none; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--surface-2); border-color: var(--text); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--bg); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); border-color: transparent; color: var(--accent-ink); }
+
+.btn .icon { width: 18px; height: 18px; flex: none; }
+
+/* A narrow window gets a tidy two-column menu instead of a stack of wide pills. */
+@media (max-width: 760px) {
+  .topbar-inner { gap: 0.5rem; padding-block: 0.5rem; }
+  .brand { font-size: 1rem; gap: 0.45rem; }
+  .brand .mark { width: 30px; height: 30px; }
+  .nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .nav .btn {
+    min-height: 40px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+@media (max-width: 400px) {
+  .nav .btn .icon { display: none; }
+  .nav .btn { padding-inline: 0.4rem; }
+}
+
+/* ### Hero ### */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  background:
+    radial-gradient(60% 90% at 12% 10%, color-mix(in srgb, var(--accent) var(--wash-1), transparent), transparent 70%),
+    radial-gradient(55% 85% at 88% 0%, color-mix(in srgb, var(--violet) var(--wash-2), transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-deep), var(--bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+}
+
+.aurora {
+  position: absolute;
+  inset: -30% -10% auto -10%;
+  height: 90%;
+  background: conic-gradient(from 210deg at 50% 50%, transparent, color-mix(in srgb, var(--accent) var(--wash-aurora), transparent), transparent 45%);
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: drift 28s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  from { transform: translate3d(-4%, 0, 0) rotate(0deg); }
+  to { transform: translate3d(6%, 3%, 0) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.hero-grid > * { min-width: 0; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { order: -1; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6.2vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 1rem 0 0.4rem;
+}
+
+.tagline {
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-style: italic;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+
+.lede { font-size: 1.12rem; color: var(--text); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.hero-art {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.hero-art .mark { width: min(300px, 70vw); height: auto; filter: drop-shadow(var(--shadow)); }
+
+/* ### Code block ### */
+.code-card {
+  margin-top: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.code-card pre {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.code-card code { color: var(--text); }
+.copy-status { font-weight: 600; color: var(--accent); }
+
+/* ### Sections ### */
+main section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+main section + section { border-top: 1px solid color-mix(in srgb, var(--border) 28%, transparent); }
+
+h2 {
+  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+}
+h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+.section-lede { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card p { color: var(--muted); margin: 0; max-width: none; }
+.card h3 { display: flex; align-items: center; gap: 0.55rem; }
+.card .icon { width: 22px; height: 22px; flex: none; color: var(--accent); }
+
+/* ### Figures ### */
+figure {
+  margin: 2rem 0 0;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: var(--shadow);
+}
+figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+figcaption { color: var(--muted); font-size: 0.97rem; padding: 0.85rem 0.35rem 0.25rem; }
+
+details {
+  margin-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  padding-top: 0.5rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.5rem 0.35rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+summary:hover { color: var(--accent); }
+details p, details li { color: var(--muted); }
+
+/* ### Table ### */
+.table-scroll { overflow-x: auto; margin-top: 1.75rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  min-width: 34rem;
+}
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 0.6rem;
+  font-size: 0.97rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  vertical-align: top;
+}
+thead th { background: var(--surface-2); font-size: 0.95rem; letter-spacing: 0.02em; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+/* ### Limits and links ### */
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.limits li {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-left: 5px solid var(--violet);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  color: var(--muted);
+  max-width: none;
+}
+.limits strong { color: var(--text); display: block; margin-bottom: 0.2rem; }
+
+.link-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.link-list li { max-width: none; }
+
+.cite {
+  margin-top: 2rem;
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+.cite p { max-width: none; }
+
+/* ### Footer ### */
+footer {
+  border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  background: var(--bg-deep);
+  padding-block: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.footer-links li { max-width: none; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; }
+.footer-sep { color: var(--border); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to the main content</a>
+
+<!--
+  Placeholder mark: wind pressing against a padlock. It stands in until the real
+  logo is designed, and it is drawn here so the page needs no image file for it.
+-->
+<svg class="visually-hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="aa-mark" viewBox="0 0 96 96">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+      <path d="M4 28h30a9 9 0 1 0-9-9" opacity="0.95"/>
+      <path d="M2 48h22a8 8 0 1 1-8 8" opacity="0.8"/>
+      <path d="M6 68h26a8 8 0 1 0-8-8" opacity="0.65"/>
+    </g>
+    <g>
+      <path d="M52 40V30a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <rect x="44" y="40" width="44" height="38" rx="9" fill="currentColor"/>
+      <circle cx="66" cy="55" r="5" fill="var(--bg, #0A1020)"/>
+      <rect x="63.5" y="57" width="5" height="12" rx="2.5" fill="var(--bg, #0A1020)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#main">
+      <svg class="mark" aria-hidden="true" focusable="false" style="color: var(--accent)"><use href="#aa-mark"/></svg>
+      <span>Agent Airlock<span aria-hidden="true">™</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="btn btn-primary" href="https://github.com/gabrielmongefranco/agent-airlock/releases/latest">
+        <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+        Download
+      </a>
+      <a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/README.md">
+        <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        Documentation
+      </a>
+      <a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock">
+        <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.6 2.47 1.14 3.07.87.1-.69.37-1.15.67-1.41-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.35.1-2.8 0 0 .88-.28 2.88 1.07a9.9 9.9 0 0 1 5.24 0c2-1.35 2.88-1.07 2.88-1.07.57 1.45.21 2.53.1 2.8.67.74 1.08 1.67 1.08 2.82 0 4.02-2.45 4.9-4.79 5.17.38.33.71.97.71 1.95v2.89c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="https://gabriel.mongefranco.com/projects">
+        <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        More Apps
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ### Hero ### -->
+  <section class="hero" aria-labelledby="page-title">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Rootless podman container</p>
+        <h1 id="page-title">Agent Airlock<span aria-hidden="true">™</span></h1>
+        <p class="tagline">For when you just don't trust the AI.</p>
+        <p class="lede">
+          Claude Code and Codex do their work inside a container. They read and write
+          one folder on your computer, <code>~/git</code>, and they can call the AI
+          models running on your own machine. The rest of your computer is never
+          mounted into the container: not your home folder, not your keys, not your
+          browser profiles, and not the other programs you have running.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/gabrielmongefranco/agent-airlock/releases/latest">Download the latest release</a>
+          <a class="btn" href="#setup">Read the setup steps</a>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <span id="install-label">Install on Linux, WSL2, or macOS</span>
+            <button class="btn" type="button" id="copy-install" aria-describedby="install-label">
+              <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              Copy
+            </button>
+          </div>
+<pre><code id="install-code">git clone https://github.com/gabrielmongefranco/agent-airlock.git ~/git/agent-airlock
+cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-art">
+        <svg class="mark" viewBox="0 0 96 96" role="img" aria-labelledby="mark-title" style="color: var(--accent)">
+          <title id="mark-title">Placeholder mark: wind pressing against a padlock that stays shut</title>
+          <use href="#aa-mark"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ### Features ### -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">Features</h2>
+      <p class="section-lede">One container holds the agents, their editor, and every tool they install.</p>
+
+      <ul class="cards">
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>One shared folder</h3>
+          <p>Agents read and write <code>~/git</code> and nothing else on your computer. Files keep your own ownership, so your file manager and your own git see them normally.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 5 12l4 4"/><path d="m15 8 4 4-4 4"/></svg>Claude Code and Codex</h3>
+          <p>Both agents run inside as command-line tools and as VS Code extensions, with their MCP servers. You log in to each one once, and the extension reuses that login.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 16.5 9 4.5 9-4.5"/><path d="m3 12 9 4.5L21 12"/></svg>Tool installs stay inside</h3>
+          <p>Agents use apt, npm, pipx, go, and luarocks freely. Everything they install stays in the container, and your own system packages are never touched.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>Local models on your own machine</h3>
+          <p>The container reaches the model server on your computer by name, and the agents read it from two environment variables. Your graphics card never enters the container.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H4z"/><path d="M2 21h20"/><path d="M9 9h6"/></svg>The editor you already use</h3>
+          <p>VS Code runs inside the container and draws on your screen, or your own VS Code window attaches to it. No <code>.devcontainer</code> folder is written into your projects.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>Test servers in your browser</h3>
+          <p>Ports 4000 to 4010 are published to your own loopback address, so your browser reaches a dev server and your network does not.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Logins survive rebuilds</h3>
+          <p>A podman volume holds the agents' home folder, so credentials, settings, and installed tools are still there after you rebuild the image.</p>
+        </li>
+        <li class="card">
+          <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4-4 4"/><path d="M12 15h7"/></svg>The airlock command</h3>
+          <p>The same command builds the image, starts the container, logs you in, opens the editor, updates the agents, and removes everything again. Run <code>airlock help</code> for the full list.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ### Boundary ### -->
+  <section id="boundary" aria-labelledby="boundary-heading">
+    <div class="wrap">
+      <h2 id="boundary-heading">The boundary</h2>
+      <p class="section-lede">The container mounts one folder and calls one service on your computer.</p>
+      <p>
+        An AI coding agent on a plain machine runs with all of your own permissions. It
+        can read your documents, your keys, and your tokens, because your account can.
+        The airlock moves the agent into a rootless container that mounts a single
+        folder, so the agent has your permissions over that folder and nothing else.
+      </p>
+
+      <figure>
+        <img src="images/agent-airlock-boundary.svg" width="960" height="540"
+             alt="Your computer on the left, the Agent Airlock container on the right. Arrows connect the container to the git folder and to the local AI model server. A crossed-out line marks everything else on the host as blocked.">
+        <figcaption>The container reads and writes your code, and it calls your local model server. Nothing else on your computer is mounted into it.</figcaption>
+        <details>
+          <summary>Text description of the boundary diagram</summary>
+          <p>The left side is your computer, called the host. It holds three things:</p>
+          <ul>
+            <li>Your code in <code>~/git</code>, which the container can read and write, with files still owned by you.</li>
+            <li>Your local AI model server, which the container can call. Your graphics card stays outside.</li>
+            <li>Everything else, which is blocked: your home folder, SSH keys, cloud tokens, browser profiles, system packages, and other running programs.</li>
+          </ul>
+          <p>The right side is the Agent Airlock container. It holds Claude Code and Codex as command-line tools and as VS Code extensions, VS Code itself with its extensions, MCP servers and test servers on ports 4000 to 4010, and every tool the agents install with apt, npm, pipx, go, or luarocks.</p>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ### Setup ### -->
+  <section id="setup" aria-labelledby="setup-heading">
+    <div class="wrap">
+      <h2 id="setup-heading">Setup in three commands</h2>
+      <p class="section-lede">You run three commands on your computer. Most of the time is spent building the image.</p>
+
+      <figure>
+        <img src="images/agent-airlock-setup.svg" width="960" height="420"
+             alt="Three numbered steps: airlock install builds the image, airlock login signs in to an agent, and airlock vscode opens the editor on your code.">
+        <figcaption>Run these on your computer, not inside the container.</figcaption>
+        <details>
+          <summary>Text description of the setup diagram</summary>
+          <ol>
+            <li><strong>Install.</strong> Run <code>airlock install --gui</code>. It builds the image, checks the host, and links the command into your path. Leave out <code>--gui</code> on macOS. It takes a few minutes, once.</li>
+            <li><strong>Log in.</strong> Run <code>airlock login claude</code>. It prints a link you open in your own browser. Repeat for <code>codex</code> and <code>gh</code>. Your logins survive image rebuilds.</li>
+            <li><strong>Start work.</strong> Run <code>airlock vscode ~/git</code>. VS Code opens with the agents already inside the container, and you work the way you always do.</li>
+          </ol>
+        </details>
+      </figure>
+
+      <p>
+        On Windows, turn on WSL2 first with <code>wsl --install</code> and run everything
+        inside the distribution. On Fedora, the first start offers a one-time SELinux
+        relabel of <code>~/git</code>, which you should accept.
+      </p>
+    </div>
+  </section>
+
+  <!-- ### Comparison ### -->
+  <section id="comparison" aria-labelledby="comparison-heading">
+    <div class="wrap">
+      <h2 id="comparison-heading">Reach with and without the airlock</h2>
+      <p class="section-lede">The same agent does the same work, with much less of your computer in reach.</p>
+
+      <figure>
+        <img src="images/agent-airlock-comparison.svg" width="960" height="520"
+             alt="Two columns. On a plain machine, the home folder, SSH keys and tokens, browser profiles, system packages, and other programs are all marked open. In the airlock, the git folder and local AI models are marked allowed, and the rest is marked blocked.">
+        <figcaption>Each row is labeled Allowed or Blocked, so the comparison does not depend on color.</figcaption>
+        <details>
+          <summary>Text description of the comparison diagram</summary>
+          <p>An agent on a plain machine has all of these open to it: your whole home folder, SSH keys and cloud tokens, browser profiles and mail, system packages, and every other program running.</p>
+          <p>The same agent in the airlock is allowed two of them: your code in <code>~/git</code>, and your local AI models. The rest of your files, your keys, tokens and profiles, and your host and its programs are blocked.</p>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ### Supported systems ### -->
+  <section id="systems" aria-labelledby="systems-heading">
+    <div class="wrap">
+      <h2 id="systems-heading">Supported systems</h2>
+      <p class="section-lede">The container works the same way on each one. Only the way the editor connects changes.</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Supported systems table">
+        <table>
+          <caption>Support for each host, as reported by the launcher's own help text.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Your computer</th>
+              <th scope="col">Commands</th>
+              <th scope="col">Editor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Linux desktop</th>
+              <td>All of them</td>
+              <td>VS Code inside the container, drawn on your Wayland display</td>
+            </tr>
+            <tr>
+              <th scope="row">Windows, through WSL2</th>
+              <td>All of them</td>
+              <td>VS Code inside the container through WSLg, or your own window attached</td>
+            </tr>
+            <tr>
+              <th scope="row">macOS, through podman machine</th>
+              <td>All except <code>vscode --container</code></td>
+              <td>Your own VS Code window, attached to the container</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ### Limits ### -->
+  <section id="limits" aria-labelledby="limits-heading">
+    <div class="wrap">
+      <h2 id="limits-heading">Known limits</h2>
+      <p class="section-lede">These are the gaps the container does not close.</p>
+
+      <ul class="limits">
+        <li><strong>Codex runs with full access inside the container.</strong> Its own sandbox cannot start in a rootless container, so the container is its only boundary.</li>
+        <li><strong>Files under <code>~/git</code> are a way out.</strong> Agents can write git hooks and build scripts, and your computer runs those if you run git or a build there. Run git for these projects inside the airlock.</li>
+        <li><strong>The internet is open by default.</strong> Claude Code adds a list of allowed domains for its own shell commands. That list is matched on host names, so it keeps an agent from wandering off and does not stop a determined attempt to send data out.</li>
+        <li><strong>The container is not a virtual machine.</strong> It fits agents working on code you already trust. Use a virtual machine for code you believe to be hostile.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ### Documentation ### -->
+  <section id="docs" aria-labelledby="docs-heading">
+    <div class="wrap">
+      <h2 id="docs-heading">Documentation</h2>
+      <p class="section-lede">Written for someone setting this up for the first time, and for an agent that has to find its way around.</p>
+
+      <ul class="link-list">
+        <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/README.md">Documentation index</a></li>
+        <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/architecture.md">Architecture</a></li>
+        <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/troubleshooting.md">Troubleshooting</a></li>
+        <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/implementation-plan.md">Implementation plan</a></li>
+        <li><a class="btn btn-primary" href="https://github.com/gabrielmongefranco/agent-airlock/releases/latest">Latest release</a></li>
+      </ul>
+
+      <div class="cite">
+        <p><strong>Cite this project:</strong> Mongefranco, Gabriel (2026). Agent Airlock™. Software.
+          <a href="https://github.com/gabrielmongefranco/agent-airlock">github.com/gabrielmongefranco/agent-airlock</a>.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24907072">10.5281/zenodo.24907072</a>.
+        </p>
+        <p>The code is under the GNU General Public License, version 3 or later. The documentation is under the GNU Free Documentation License, version 1.3 or later.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p style="margin:0">Copyright © 2026 <a href="https://gabriel.mongefranco.com">Gabriel Mongefranco</a></p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/gabrielmongefranco/agent-airlock">View Code on GitHub</a></li>
+      <li aria-hidden="true" class="footer-sep">|</li>
+      <li><a href="https://gabriel.mongefranco.com/projects">More Apps</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // ### Copy the install commands ###
+  // The commands stay selectable without this, so a failure here costs nothing.
+  (function () {
+    var button = document.getElementById('copy-install');
+    var code = document.getElementById('install-code');
+    var status = document.getElementById('copy-status');
+    if (!button || !code || !status || !navigator.clipboard) { return; }
+
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        status.textContent = 'Copied the two commands. Paste them into your terminal.';
+      }, function () {
+        status.textContent = 'Could not copy. Select the commands and copy them yourself.';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
