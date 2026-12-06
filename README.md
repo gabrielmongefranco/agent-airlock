@@ -118,6 +118,7 @@ If you find this repository, code or paper useful for your research, please cite
 
 #### Citation Example:
 >_Mongefranco, Gabriel (2026). Agent Airlock™. Software. https://github.com/gabrielmongefranco/agent-airlock_
+​​​​​​​     _DOI: [10.5281/zenodo.24907072](https://doi.org/10.5281/zenodo.24907072)_
 
 ----
 
