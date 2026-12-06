@@ -15,7 +15,7 @@ cff-version: 1.2.0
 message: "If you find this repository, code or paper useful for your research, please cite it. Agent Airlock™ is licensed under the GNU General Public License v3.0 or later. Copyright © 2026 Gabriel Mongefranco (https://gabriel.mongefranco.com)."
 type: software
 title: "Agent Airlock™"
-# doi: "" # Add the version-agnostic DOI here once one is assigned
+doi: "10.5281/zenodo.24907072" # Add the version-agnostic DOI here once one is assigned
 url: "https://github.com/gabrielmongefranco/agent-airlock" # project website or repository URL
 repository-code: "https://github.com/gabrielmongefranco/agent-airlock"
 license: "gpl-3.0-or-later"
