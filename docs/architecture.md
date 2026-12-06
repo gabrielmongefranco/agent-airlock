@@ -3,7 +3,7 @@ This file is part of Agent Airlock™
 docs/architecture.md
 Author(s): Gabriel Mongefranco
 Created: 2026-09-23
-Last Modified: 2026-10-01
+Last Modified: 2026-12-06
 Summary: Describes the airlock: what runs where, what the agents can and
          cannot reach, how the editor connects on each platform, and why the
          other options were not chosen.
@@ -92,7 +92,7 @@ In words: the launcher starts the container. The editor is either VS Code runnin
 
 ### The boundary
 
-#### What agents can reach
+#### Inside the boundary
 
 - `~/git` on the host, read and write, with files owned by the host user (podman `--userns=keep-id`).
 - Their own home, `/home/agent`, on a persistent volume.
@@ -102,7 +102,7 @@ In words: the launcher starts the container. The editor is either VS Code runnin
 - Host loopback ports that the launcher publishes: the Codex login callback and a small range for dev servers.
 - The host's Wayland display when `--gui` is on.
 
-#### What agents cannot reach
+#### Outside the boundary
 
 - The rest of the host filesystem, including the host home directory, other users' homes, credential folders, and the host package system. On Windows, the Windows drives are also out of reach when the WSL2 distro runs with `automount` off.
 - Host processes. The container has its own PID namespace.
