@@ -1,0 +1,101 @@
+/*
+This file is part of Agent Airlock™
+media-pack.css
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Styles the media proposal review page with responsive light and dark surfaces.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/* ### Page structure ### */
+:root {
+  color-scheme: light dark;
+  --page: #f8f8f4;
+  --ink: #202621;
+  --secondary: #50574f;
+  --line: #6c756c;
+  --focus: #2357d9;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 0.15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+p { max-width: 72ch; margin-block: 0 1.5em; }
+h1, h2, h3 { line-height: 1.15; overflow-wrap: anywhere; }
+h1 { max-width: 19ch; font-size: clamp(2.3rem, 6vw, 4.9rem); letter-spacing: -0.04em; margin-block: 0 1.5rem; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.3rem); letter-spacing: -0.03em; margin-block: 0 1.5rem; }
+h3 { font-size: 1.15rem; margin-block: 0 0.75rem; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+figcaption { padding: 0.8rem 1rem 1rem; font-size: 0.9375rem; }
+code { overflow-wrap: anywhere; }
+.page-header, main, footer { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.page-header { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.page-header a { display: inline-flex; align-items: center; min-height: 44px; }
+.project-link { margin-inline-end: auto; font-weight: 750; }
+.intro { padding-block: 4rem; }
+.eyebrow { font-family: ui-monospace, monospace; font-size: 0.9375rem; margin-bottom: 1rem; }
+.directions-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; padding-top: 1rem; }
+.directions-nav a { padding: 0.75rem 1rem; border: 1px solid var(--line); }
+.skip-link { position: absolute; top: 0; left: 1rem; padding: 1rem; transform: translateY(-200%); background: var(--page); z-index: 1; }
+.skip-link:focus { transform: translateY(0); }
+
+/* ### Direction samples ### */
+.direction { border-top: 2px solid var(--line); padding-block: 2.5rem 4rem; }
+.direction-heading { max-width: 80ch; }
+.machined-port { --sample-paper: #f3efe4; --sample-ink: #202621; }
+.local-circuit { --sample-paper: #eff4ff; --sample-ink: #111d3a; }
+.mount-index { --sample-paper: #fcfaf3; --sample-ink: #20251f; }
+.hero-study, .banner-study { background: var(--sample-paper); color: var(--sample-ink); border: 1px solid var(--line); }
+.logo-pair { display: grid; grid-template-columns: 1fr 1fr; margin-block: 1rem; gap: 1rem; }
+.logo-light { background: var(--sample-paper); color: var(--sample-ink); border: 1px solid var(--line); }
+.logo-dark { background: var(--sample-ink); color: var(--sample-paper); border: 1px solid var(--line); }
+.icon-study { background: var(--sample-paper); color: var(--sample-ink); padding: 1.25rem; margin-block: 1rem; border: 1px solid var(--line); }
+.icon-study p { margin-block: 0 1rem; }
+.icon-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; min-height: 64px; }
+.asset-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; max-width: none; }
+.asset-links a, .review-note > a { display: inline-flex; align-items: center; min-height: 44px; }
+.review-note { border-top: 2px solid var(--line); padding-block: 3rem; }
+.review-note h2 { font-size: 2rem; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--secondary); }
+footer a { display: inline-block; padding-block: 0.5rem; }
+
+@media (max-width: 42rem) {
+  .page-header, main, footer { width: calc(100% - 2rem); }
+  .intro { padding-block: 2.5rem; }
+  .logo-pair { grid-template-columns: 1fr; }
+  .directions-nav { flex-direction: column; }
+  .page-header > span { width: 100%; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --page: #181c19; --ink: #f3f2eb; --secondary: #c3c8be; --line: #9ba695; --focus: #d5f66a; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
