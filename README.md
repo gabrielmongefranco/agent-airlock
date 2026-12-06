@@ -3,7 +3,7 @@ This file is part of Agent Airlock™
 README.md
 Author(s): Gabriel Mongefranco
 Created: 2026-01-01
-Last Modified: 2026-09-26
+Last Modified: 2026-12-06
 Summary: Provides an overview of the project, in Markdown format.
 Notes: See README file for documentation and full license information.
 
@@ -48,6 +48,7 @@ Commands that need the container start it automatically, with `--gui` when the i
 
 
 ## Documentation
++ **Project website:** [Agent Airlock™ home page](https://gabrielmongefranco.github.io/agent-airlock/) for the overview, the setup steps, and the download link.
 + **Complete documentation:** See the [`/docs`](./docs) folder in this repository for setup guides, usage examples, architecture, and technical details.
 + **Major pages:** [Architecture](docs/architecture.md), [Implementation plan](docs/implementation-plan.md).
 
