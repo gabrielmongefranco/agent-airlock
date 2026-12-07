@@ -1,0 +1,19 @@
+<!--
+This file is part of Agent Airlock™
+agent-airlock-symbol-primary.svg
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Agent Airlock primary symbol. Selected Mount direction.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+Licensed under the GNU Free Documentation License v1.3 or later.
+See <https://www.gnu.org/licenses/fdl-1.3.html>.
+-->
+<!-- Lettering uses DejaVu Serif, DejaVu Sans Mono, and Lato. Font notices are in assets/fonts. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+<title id="title">Agent Airlock primary symbol</title>
+<desc id="desc">Three wind streams stop at a closed padlock. The keyhole is transparent.</desc>
+<g transform="translate(0 0) scale(1.0)" fill="#0B5460" color="#0B5460"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 28h24a8 8 0 1 0-8-8" /><path d="M2 48h34" /><path d="M6 68h22a8 8 0 1 1-8 8" /></g><path d="M52 40V30a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" /><path fill-rule="evenodd" d="M53 40H79A9 9 0 0 1 88 49V69A9 9 0 0 1 79 78H53A9 9 0 0 1 44 69V49A9 9 0 0 1 53 40Z M66 50A5 5 0 0 0 63.5 59.33V69H68.5V59.33A5 5 0 0 0 66 50Z" /></g>
+</svg>

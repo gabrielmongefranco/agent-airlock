@@ -21,6 +21,8 @@ with this program. If not, see <https://www.gnu.org/licenses/>.
 
 -->
 
+![](images/agent-airlock-readme-banner.png)
+
 # Agent Airlock™
 
 *For when you just don't trust the AI.*
@@ -50,7 +52,7 @@ Commands that need the container start it automatically, with `--gui` when the i
 ## Documentation
 + **Project website:** [Agent Airlock™ home page](https://dev.mongefranco.com/agent-airlock/) for the overview, the setup steps, and the download link.
 + **Complete documentation:** See the [`/docs`](./docs) folder in this repository for setup guides, usage examples, architecture, and technical details.
-+ **Major pages:** [Architecture](docs/architecture.md), [Implementation plan](docs/implementation-plan.md).
++ **Major pages:** [Architecture](docs/architecture.md), [Implementation plan](docs/implementation-plan.md), [Branding guide](docs/branding.md).
 
 
 
@@ -102,7 +104,7 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/gpl-3.0-standalone.html>.
 
 
-Files that cannot hold a comment carry their license notice in a sibling file instead: `config/claude-settings.json` is covered by `config/claude-settings.json.LICENSE.txt`.
+Files that cannot hold a comment carry their license notice in a sibling file instead: `config/claude-settings.json` is covered by `config/claude-settings.json.LICENSE.txt`. The browser icon `images/favicon.ico` is covered by `images/favicon.ico.LICENSE.txt`. `Gemfile.lock` is covered by `Gemfile.lock.LICENSE.txt`.
 
 ### Documentation License Notice
 Permission is granted to copy, distribute and/or modify this document 

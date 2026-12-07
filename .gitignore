@@ -63,3 +63,14 @@ config/env
 *.cache
 __pycache__/
 .venv/
+
+# Jekyll renders Markdown into a disposable local build directory.
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/
+
+# Local design previews remain available during development.
+designs/

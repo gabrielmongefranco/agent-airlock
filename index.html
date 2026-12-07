@@ -23,14 +23,15 @@ See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license inf
 <title>Agent Airlock™ — a container for AI coding agents</title>
 <meta name="description" content="Agent Airlock is a rootless podman container that holds Claude Code and Codex. The agents reach one folder on your computer and your local AI models, and nothing else.">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0A1020">
-<link rel="canonical" href="http://dev.mongefranco.com/agent-airlock/">
+<meta name="theme-color" content="#0A1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://dev.mongefranco.com/agent-airlock/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agent Airlock™ — a container for AI coding agents">
 <meta property="og:description" content="Claude Code and Codex, held in a rootless podman container. They reach one folder on your computer and your local AI models, and nothing else.">
-<meta property="og:url" content="http://dev.mongefranco.com/agent-airlock/">
-<meta property="og:image" content="https://raw.githubusercontent.com/gabrielmongefranco/agent-airlock/main/images/Repo-preview.png">
-<meta property="og:image:alt" content="VS Code running inside the Agent Airlock container, with the agents open beside the project files.">
+<meta property="og:url" content="https://dev.mongefranco.com/agent-airlock/">
+<meta property="og:image" content="https://dev.mongefranco.com/agent-airlock/images/Repo-preview.png">
+<meta property="og:image:alt" content="Agent Airlock in serif lettering on dark blue, with air stopped by a closed padlock.">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Google tag (gtag.js) -->
@@ -483,29 +484,22 @@ footer {
   border: 0;
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/agent-airlock-icon-180.png">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to the main content</a>
 
 <!--
-  Placeholder mark: wind pressing against a padlock. It stands in until the real
-  logo is designed, and it is drawn here so the page needs no image file for it.
+  Air streams stop at a closed padlock. The keyhole is transparent so the
+  same geometry works on light and dark backgrounds.
 -->
 <svg class="visually-hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="aa-mark" viewBox="0 0 96 96">
-    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
-      <path d="M4 28h30a9 9 0 1 0-9-9" opacity="0.95"/>
-      <path d="M2 48h22a8 8 0 1 1-8 8" opacity="0.8"/>
-      <path d="M6 68h26a8 8 0 1 0-8-8" opacity="0.65"/>
-    </g>
-    <g>
-      <path d="M52 40V30a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-      <rect x="44" y="40" width="44" height="38" rx="9" fill="currentColor"/>
-      <circle cx="66" cy="55" r="5" fill="var(--bg, #0A1020)"/>
-      <rect x="63.5" y="57" width="5" height="12" rx="2.5" fill="var(--bg, #0A1020)"/>
-    </g>
-  </symbol>
+  <symbol id="aa-mark" viewBox="0 0 96 96"><g transform="translate(0 0) scale(1.0)" fill="currentColor" color="currentColor"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 28h24a8 8 0 1 0-8-8"/><path d="M2 48h34"/><path d="M6 68h22a8 8 0 1 1-8 8"/></g><path d="M52 40V30a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path fill-rule="evenodd" d="M53 40H79A9 9 0 0 1 88 49V69A9 9 0 0 1 79 78H53A9 9 0 0 1 44 69V49A9 9 0 0 1 53 40Z M66 50A5 5 0 0 0 63.5 59.33V69H68.5V59.33A5 5 0 0 0 66 50Z"/></g></symbol>
 </svg>
 
 <header class="topbar">
@@ -542,41 +536,59 @@ footer {
     <div class="aurora" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Rootless podman container</p>
+        <p class="eyebrow">Sandbox your AI agents without admin rights.</p>
         <h1 id="page-title">Agent Airlock<span aria-hidden="true">™</span></h1>
         <p class="tagline">For when you just don't trust the AI.</p>
         <p class="lede">
-          Claude Code and Codex do their work inside a container. They read and write
-          one folder on your computer, <code>~/git</code>, and they can call the AI
-          models running on your own machine. The rest of your computer is never
-          mounted into the container: not your home folder, not your keys, and not
-          your browser profiles. The container cannot see the programs you have
-          running either, though it can still call the ones that listen on a port.
+          Run Claude Code and Codex in a container. They can edit <code>~/git</code>,
+          install tools, and use your local AI models. Your other folders, keys,
+          and browser profiles stay outside.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/gabrielmongefranco/agent-airlock/releases/latest">Download the latest release</a>
           <a class="btn" href="#setup">Read the setup steps</a>
         </div>
 
-        <div class="code-card">
-          <div class="code-head">
-            <span id="install-label">Install on Linux or WSL2</span>
-            <button class="btn" type="button" id="copy-install" aria-describedby="install-label">
-              <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              Copy
+        <div class="code-card" aria-label="Install Agent Airlock">
+          <div class="console-toolbar">
+            <div class="os-tabs" id="os-tabs" role="tablist" aria-label="Operating system" hidden>
+              <button class="os-tab" type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true">Linux</button>
+              <button class="os-tab" type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+              <button class="os-tab" type="button" role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="false" tabindex="-1">macOS</button>
+            </div>
+            <button class="copy-button" type="button" id="copy-install" aria-label="Copy installation commands" title="Copy installation commands" hidden>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             </button>
           </div>
-<pre><code id="install-code">git clone https://github.com/gabrielmongefranco/agent-airlock.git ~/git/agent-airlock
-cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
+          <section class="install-panel" id="panel-linux" aria-labelledby="linux-title">
+            <h2 class="console-title" id="linux-title">Linux</h2>
+            <p class="console-hint">Run in a terminal on a Linux desktop with Wayland.</p>
+<pre><code id="install-linux-code">git clone https://github.com/gabrielmongefranco/agent-airlock.git ~/git/agent-airlock
+cd ~/git/agent-airlock
+bash ./airlock install --gui</code></pre>
+            <details class="install-details"><summary>Linux without Wayland</summary><p>Run <code>bash ./airlock install</code> for the last command. Your host VS Code can attach to the container.</p></details>
+          </section>
+          <section class="install-panel" id="panel-windows" aria-labelledby="windows-title">
+            <h2 class="console-title" id="windows-title">Windows through WSL2</h2>
+            <p class="console-hint">Run these commands in your WSL2 Linux terminal. If WSL2 is not installed, first run <code>wsl --install</code> in an administrator PowerShell window and restart Windows.</p>
+<pre><code id="install-windows-code">git clone https://github.com/gabrielmongefranco/agent-airlock.git ~/git/agent-airlock
+cd ~/git/agent-airlock
+bash ./airlock install --gui</code></pre>
+          </section>
+          <section class="install-panel" id="panel-macos" aria-labelledby="macos-title">
+            <h2 class="console-title" id="macos-title">macOS</h2>
+            <p class="console-hint">Run in Terminal. Install <a href="https://brew.sh/">Homebrew</a> first if it is not available.</p>
+<pre><code id="install-macos-code">git clone https://github.com/gabrielmongefranco/agent-airlock.git ~/git/agent-airlock
+cd ~/git/agent-airlock
+bash ./airlock install</code></pre>
+          </section>
         </div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="note">On macOS, run the same two commands without <code>--gui</code>. That flag
-          needs a Wayland display, so the launcher turns it down on any other system.</p>
       </div>
 
       <div class="hero-art">
         <svg class="mark" viewBox="0 0 96 96" role="img" aria-labelledby="mark-title" style="color: var(--accent)">
-          <title id="mark-title">Placeholder mark: wind pressing against a padlock that stays shut</title>
+          <title id="mark-title">Air stopped by a closed padlock</title>
           <use href="#aa-mark"/>
         </svg>
       </div>
@@ -670,8 +682,11 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
       <p class="section-lede">You run three commands on your computer. Most of the time is spent building the image.</p>
 
       <figure>
+        <picture>
+          <source media="(max-width: 640px)" srcset="images/agent-airlock-setup-mobile.svg">
         <img src="images/agent-airlock-setup.svg" width="960" height="420"
              alt="Three numbered steps: airlock install builds the image, airlock login signs in to an agent, and airlock vscode opens the editor on your code.">
+        </picture>
         <figcaption>Run these on your computer, not inside the container.</figcaption>
         <details>
           <summary>Text description of the setup diagram</summary>
@@ -771,6 +786,7 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
       <p class="section-lede">Written for someone setting this up for the first time, and for an agent that has to find its way around.</p>
 
       <ul class="link-list">
+        <li><a class="btn" href="docs/index.html">Read documentation on this site</a></li>
         <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/README.md">Documentation index</a></li>
         <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/architecture.md">Architecture</a></li>
         <li><a class="btn" href="https://github.com/gabrielmongefranco/agent-airlock/blob/main/docs/troubleshooting.md">Troubleshooting</a></li>
@@ -801,24 +817,7 @@ cd ~/git/agent-airlock &amp;&amp; bash ./airlock install --gui</code></pre>
   </div>
 </footer>
 
-<script>
-  // ### Copy the install commands ###
-  // The commands stay selectable without this, so a failure here costs nothing.
-  (function () {
-    var button = document.getElementById('copy-install');
-    var code = document.getElementById('install-code');
-    var status = document.getElementById('copy-status');
-    if (!button || !code || !status || !navigator.clipboard) { return; }
 
-    button.addEventListener('click', function () {
-      navigator.clipboard.writeText(code.textContent).then(function () {
-        status.textContent = 'Copied the two commands. Paste them into your terminal.';
-      }, function () {
-        status.textContent = 'Could not copy. Select the commands and copy them yourself.';
-      });
-    });
-  })();
-</script>
 
 </body>
 </html>

@@ -1,0 +1,65 @@
+/*
+This file is part of Agent Airlock™
+assets/docs.css
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Provides the reading layout for documentation rendered from repository Markdown.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+.docs-shell { width: min(1280px, calc(100% - 3rem)); margin-inline: auto; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3rem; padding-block: 2.5rem 4rem; }
+.docs-nav { align-self: start; position: sticky; top: 6rem; }
+.docs-nav nav { display: flex; flex-direction: column; }
+.docs-nav p { font-size: 0.9rem; font-weight: 700; }
+.docs-nav a { display: flex; align-items: center; min-height: 44px; padding-block: 0.5rem; color: var(--text); text-decoration: none; font-size: 0.9rem; overflow-wrap: anywhere; min-width: 0; }
+.docs-nav a[aria-current] { text-decoration: underline; font-weight: 700; }
+.docs-content { min-width: 0; max-width: 78ch; }
+.docs-content.markdown-body { color: var(--text); background: transparent; }
+.docs-content > h1 { background: var(--surface-2); border-left: 4px solid var(--accent); padding: 1.5rem; margin-top: 0; font-size: clamp(2rem, 4vw, 3.5rem); }
+.docs-content h2 { margin-block: 2.5rem 1rem; font-size: 1.9rem; }
+.docs-content h3 { margin-block: 2rem 1rem; }
+.docs-content h4 { margin-block: 1.5rem 0.7rem; }
+.docs-content p, .docs-content li { max-width: 72ch; overflow-wrap: anywhere; }
+.docs-content li { margin-bottom: 0.6rem; }
+.docs-content a { display: inline-block; min-height: 24px; overflow-wrap: anywhere; color: var(--accent); }
+.docs-content pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.docs-content code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 0.88em; overflow-wrap: anywhere; background: var(--surface-2); }
+.docs-content pre code { background: transparent; white-space: pre-wrap; overflow-wrap: anywhere; }
+.docs-content .highlight pre { background: var(--surface-2); color: var(--text); }
+.docs-content .highlight span { color: var(--text); background: transparent; }
+.docs-content .highlight .k, .docs-content .highlight .s, .docs-content .highlight .nf,
+.docs-content .highlight .nb, .docs-content .highlight .nt { color: var(--accent); }
+.docs-content .highlight .c, .docs-content .highlight .c1,
+.docs-content .highlight .cm, .docs-content .highlight .cp { color: var(--muted); }
+.docs-content blockquote { margin-inline: 0; border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--muted); }
+.docs-content figure { padding: 0; border: 0; }
+.docs-content .table-scroll { margin-block: 1.5rem; }
+.docs-content table { font-size: 0.95rem; }
+.docs-content table tr { background: var(--surface); border-color: var(--border); }
+.docs-content table tr:nth-child(2n) { background: var(--surface-2); }
+.docs-content table th, .docs-content table td { border-color: var(--border); }
+.docs-content details { margin-block: 1.5rem; }
+.docs-content summary { min-height: 44px; padding-block: 0.5rem; cursor: pointer; }
+.docs-content img { max-width: 100%; height: auto; background: transparent; }
+@media (max-width: 760px) {
+  .docs-shell { width: calc(100% - 2rem); grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .docs-nav { position: static; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+  .docs-nav nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 1rem; }
+  .docs-nav p { grid-column: 1 / -1; margin-bottom: 0; }
+  .docs-content > h1 { padding: 1rem; }
+}
