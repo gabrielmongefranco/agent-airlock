@@ -24,7 +24,8 @@ It does not assess container isolation or claim regulatory compliance.
 
 ### Content and behavior
 
-The existing top navigation, bottom footer links, and Google Analytics block are preserved.
+The Documentation button opens the hosted documentation. The logo and project name link to the home page.
+The other toolbar links, bottom footer links, and Google Analytics block are preserved.
 The website retains its original dark and light colors and background gradients.
 The original boundary and comparison diagrams are unchanged.
 The setup diagram now uses equal-width cards and wrapped descriptions, with a vertical version for small screens.

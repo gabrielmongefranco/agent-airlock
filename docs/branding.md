@@ -116,7 +116,8 @@ Use SVG as the editable source and PNG for the upload.
 
 ### Home page and documentation
 
-The home page preserves the original navigation, footer links, Google Analytics code, and explanatory sections.
+The home page preserves the original navigation labels, footer links, Google Analytics code, and explanatory sections.
+The header links to the hosted home page and documentation.
 The introduction is shorter, header buttons are smaller, and the console has Linux, Windows, and macOS tabs.
 Its icon-only copy button copies the active tab's installation commands.
 The Windows panel explains that the commands run inside WSL2; the macOS commands omit `--gui`.
