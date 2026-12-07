@@ -23,8 +23,8 @@ for developers and maintainers.
 - [Pending decisions](pending-decisions.md): open choices on installing Claude Code and pinning the image's other packages.
 - [Documentation template](doc-template.md): starting structure for a knowledge base page.
 - [Skill authoring examples](skill-examples.md): optional recipes for common project types.
-- [Branding proposals](branding.md): three visual directions, review boards, and the production work awaiting selection.
-- [Verification evidence](compliance.md): checks and remaining review for the media proposal page.
+- [Branding guide](branding.md): approved artwork, downloads, color modes, and reproducible media builds.
+- [Verification evidence](compliance.md): accessibility, security, and asset checks for the home page and rendered docs.
 
 ### Conclusion
 

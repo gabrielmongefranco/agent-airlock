@@ -4,7 +4,7 @@ docs/compliance.md
 Author(s): Gabriel Mongefranco
 Created: 2026-12-06
 Last Modified: 2026-12-06
-Summary: Records accessibility and security checks for the media proposal review page.
+Summary: Records verified accessibility, security, content preservation, and media export checks for the approved site.
 Notes: See README file for documentation and full license information.
 
 Copyright © 2026 Gabriel Mongefranco
@@ -14,87 +14,117 @@ See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license inf
 
 # Agent Airlock™
 
-## Media proposal verification
+## Website and media verification
 
 [Back to project README](../README.md)
 
-This page records checks on the [media proposal gallery](../media-pack.html) and
-its artwork. It helps reviewers separate measured results from remaining human
-checks. It does not assess the container's isolation or claim regulatory compliance.
+This page records checks on the home page, rendered documentation, installation console, and approved media.
+It separates automated evidence from human checks still needed.
+It does not assess container isolation or claim regulatory compliance.
 
-### Automated accessibility checks
+### Content and behavior
 
-Checks ran on December 6, 2026, with Chromium 154 and axe-core 4.14.1.
-The temporary browser and checker were kept outside the repository. No runtime
-dependency was added. The checker package's SHA-512 checksum matched the npm registry record.
+The existing top navigation, bottom footer links, and Google Analytics block are preserved.
+The website retains its original dark and light colors and background gradients.
+The original boundary and comparison diagrams are unchanged.
+The setup diagram now uses equal-width cards and wrapped descriptions, with a vertical version for small screens.
 
-| Check | Result |
-| --- | --- |
-| axe-core WCAG 2 A/AA, 2.1 AA, 2.2 AA, and best-practice rules | Zero violations and zero incomplete checks in all eight runs |
-| Viewports | 320, 375, 768, and 1440 CSS pixels, each in light and dark mode |
-| Horizontal page scrolling and broken images | None in the eight viewport checks |
-| Text enlargement and spacing | No horizontal page scrolling at 320 pixels with 200% text size and paragraph spacing overrides |
-| Keyboard traversal | The skip link worked; every link was reached by Tab |
-| Visible keyboard focus | The focused skip link had a 3-pixel outline |
-| Pointer targets | All gallery links measured at least 24 × 24 CSS pixels in all eight viewport checks |
-| Heading structure | One H1; semantic sections and headings in the gallery |
-| Local gallery links | All nine links without fragment identifiers returned successfully |
-| Transparent artwork | All nine logo and mark PNGs contained fully transparent and fully opaque pixels |
+The introduction uses three short sentences. Header buttons are 34 pixels high with 15-pixel icons.
+The installation console provides Linux, Windows, and macOS tabs and an icon-only copy button.
+All three sections remain readable without JavaScript.
 
-The text-spacing check used 1.5 line height, 0.12em letter spacing, 0.16em word
-spacing, and 2em paragraph spacing. Text enlargement is not a test of a browser's
-zoom interface. Automated checks do not establish WCAG conformance.
+### Automated browser checks
 
-Palette measurements and intended combinations appear in [Branding proposals](branding.md).
-The normal-text combinations range from 4.93:1 to 15.11:1.
+Checks use Chromium 154 and axe-core 4.14.1. The temporary checker and browser stay outside the repository.
+The checker package's SHA-512 digest matched the official registry record.
+Google Analytics requests are blocked during browser tests so verification does not add test traffic to the site's analytics.
+The analytics source code itself remains unchanged.
+
+The browser scripts check these behaviors:
+
+- Home page and selected preview at 320, 375, 768, and 1440 CSS pixels, with all three OS tabs.
+- Both dark and light modes.
+- One visible panel, correct commands for each OS, and exact clipboard text.
+- Keyboard arrow, Home, and End controls, and the normal Tab order.
+- Clipboard permission failure, empty commands, and readable content without JavaScript.
+- Untrusted query text cannot change the selected tab or add HTML.
+- Text enlarged to 200% at 320 pixels with paragraph spacing overrides.
+- Seven rendered documentation pages at 320, 768, and 1440 pixels.
+- Diagram labels fit inside their cards, and a 320-pixel screen selects the vertical setup image.
+
+The native Jekyll output passed all 42 documentation cases and all 48 home-page cases with zero axe-core violations. Both modes passed the layout checks. The 48 home-page cases covered two URLs, four widths, three OS tabs, and two modes. The 42 documentation cases covered seven pages, three widths, and two modes.
+
+Clipboard success and denial, empty commands, the no-JavaScript view, keyboard controls, and 200% text enlargement at 320 pixels also passed. Every setup-diagram text element stayed inside its card. Header targets measured 34 pixels high with 15-pixel icons.
+Automated checks and text-size overrides do not establish WCAG conformance or replace a test of actual browser zoom.
 
 ### Security and privacy
 
-The gallery contains static HTML, CSS, and images. It has no forms, application
-scripts, cookies, remote fonts, analytics, or third-party image requests.
-Its Content Security Policy (CSP) denies resources by default and permits only
-same-origin images and styles. It also blocks form submission and base URL changes.
+The installation script uses a fixed list of operating-system tabs. It copies plain text and never runs a shell command.
+It does not read query strings, interpret markup, or send command content to a service.
+If copying is unavailable or denied, an actionable status message leaves the text selectable.
 
-A negative browser check inserted an inline script. The policy blocked it, and
-the test confirmed that its assignment did not run. This is a check of the gallery's
-policy, not a security assessment of the existing home page.
+Documentation stays in Markdown and uses a shared Jekyll/Pages theme layout. The repository stores no generated
+HTML copies of the documents. There is no browser Markdown parser or document upload endpoint.
+Reviewed repository content is rendered using Pages' normal Markdown and HTML authoring rules.
+The archive uses an explicit allowlist of public files and rejects missing files and symlinks.
+It never reads configuration files, credential stores, or the repository's hidden directories.
 
-The policy is delivered through a meta element because the review is a static page.
-Such a policy cannot set `frame-ancestors`; embedding protection would need a hosting
-response header. The gallery holds no private data or privileged controls.
-No repository hosting or security settings were changed.
+The review applies the relevant [OWASP DOM guidance](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)
+and the client-side concerns in [Application Security Verification Standard (ASVS) 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0).
+This is a narrow code and browser review, not a complete ASVS assessment.
 
-The review uses the [OWASP CSP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html)
-and the applicable client-side concerns in the
-[Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0).
-This narrow review is not a full ASVS assessment.
+### Build dependencies
+
+The website has no added browser package dependency. FontTools is pinned with a SHA-256 hash
+in `tools/media-build-requirements.txt`:
+
+| Tool | Version | Purpose |
+| --- | --- | --- |
+| FontTools | 4.69.1 | Convert known installed font glyphs to SVG paths |
+
+On December 6, 2026, the official PyPI record for this exact FontTools version reported no vulnerabilities.
+The downloaded wheel matched its pinned digest. The raster exporter reuses the installed browser renderer.
+
+The local theme build matches Pages' supported Jekyll 3.10.0 and Primer 0.6.0 versions.
+Plugins and transitive dependencies are locked in `Gemfile.lock`; the local server uses patched WEBrick 1.9.2.
+A RubySec advisory check of all 54 locked specifications found no applicable advisories.
+The compatible toolchain includes Ruby Sass 3.7.4, which is end-of-life. It is a publishing dependency,
+not a server used by the published static website. Review the platform's toolchain when upgrading the theme.
+These checks do not claim that future versions or every dependency environment are safe.
+
+### Asset checks
+
+Production logos and wordmarks contain real vector paths and no embedded bitmap or font files.
+PNG logo and symbol exports retain transparent pixels. Social previews are 1280 × 640 and under 1 MB.
+The repository preview is 912 × 512 and its thumbnail is 360 × 202, both derived from the same composition.
+The ICO contains six PNG frames at 16, 32, 48, 64, 128, and 256 pixels.
+Required square PNG icons include 16, 32, 48, 64, 128, 180, 192, 256, and 512 pixels.
+Image metadata and the archive retain license notices and the font notices. All 16 approved SVG/PNG pairs passed vector, dimension, and PNG-chunk checks. The six ICO frames decoded at their stated sizes. The 76-file archive passed its CRC and path checks, and a negative test confirmed that packaging rejects symlink inputs.
+
+The [branding guide](branding.md) gives placement, typography, and alternative-text guidance.
+Unused direction images and the root comparison-gallery files have been removed.
 
 ### Remaining human checks
 
-Before publishing the selected identity, review the gallery with a screen reader
-and test actual 200% browser zoom. Check the small icons on ordinary and dense displays,
-and ask intended users whether the marks suggest the intended concepts.
-The selected lettering needs outlines before final SVG delivery so it does not depend on installed fonts.
-
-The fixed-size image compositions remain image studies. A production home page
-must keep essential text in HTML and use a responsive layout.
-The media pack remains subject to the selection and production work listed in
-[Branding proposals](branding.md).
+Test the main flows with a screen reader and actual 200% browser zoom.
+Inspect the 16-pixel icon on ordinary and dense displays and confirm that its wind and lock remain recognizable.
+The commands were checked against the launcher; they were not used to install system packages during these tests.
 
 ### Conclusion
 
-The recorded checks support review of the three proposals. Complete the human
-checks and the selected production pack before treating the identity as final.
+Use the browser and asset evidence to review this change. Complete the remaining human accessibility checks before making a conformance claim.
 
 ### Additional resources
 
-- [Media proposal gallery](../media-pack.html)
-- [Branding proposals](branding.md)
-- [Accessibility skill](../skills/accessibility/SKILL.md)
-- [axe-core](https://github.com/dequelabs/axe-core)
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [OWASP Content Security Policy guidance](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html)
+- [Branding guide](branding.md)
+- [Architecture](architecture.md)
+- [Documentation index](README.md)
+- [WAI tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- [OWASP DOM guidance](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)
 - [OWASP ASVS 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0)
+- [FontTools release](https://pypi.org/project/fonttools/4.69.1/)
+- [Pages dependency versions](https://pages.github.com/versions/)
+- [RubySec advisory database](https://github.com/rubysec/ruby-advisory-db)
 - [GNU Free Documentation License 1.3](https://www.gnu.org/licenses/fdl-1.3.html)
 
 [Back to project README](../README.md)

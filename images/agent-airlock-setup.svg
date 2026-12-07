@@ -1,4 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="setup-title setup-desc">
 <!--
 This file is part of Agent Airlock™
 images/agent-airlock-setup.svg
@@ -13,63 +12,55 @@ Copyright © 2026 Gabriel Mongefranco
 Licensed under the GNU Free Documentation License v1.3 or later.
 See <https://www.gnu.org/licenses/fdl-1.3.html>. See README for full license information.
 -->
-  <title id="setup-title">Setup in three commands</title>
-  <desc id="setup-desc">Three numbered steps: install the airlock, log in to the agents, then open the editor on a repository.</desc>
-  <style>
-    .panel { fill: #0E1829; }
-    .card { fill: #16223A; stroke: #5C7196; stroke-width: 2; }
-    .num { fill: #4FD1E5; }
-    .numtext { font: 700 26px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #06202A; }
-    .h { font: 700 21px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; }
-    .s { font: 400 15px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #BDC9DE; }
-    .code { font: 400 15px ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; fill: #9BE8F5; }
-    .flow { stroke: #4FD1E5; stroke-width: 3; fill: none; }
-  </style>
-
-  <rect class="panel" width="960" height="420" rx="18"/>
-  <text class="h" x="40" y="56">Three commands on your computer</text>
-  <text class="s" x="40" y="82">The first command offers to install podman if you do not have it.</text>
-
-  <defs>
-    <marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4FD1E5"/>
-    </marker>
-  </defs>
-
-  <!-- Step 1 -->
-  <rect class="card" x="40" y="110" width="264" height="252" rx="14"/>
-  <circle class="num" cx="76" cy="150" r="22"/>
-  <text class="numtext" x="76" y="159" text-anchor="middle">1</text>
-  <text class="h" x="110" y="158">Install</text>
-  <rect x="62" y="190" width="220" height="38" rx="8" fill="#0A1626" stroke="#5C7196" stroke-width="1.5"/>
-  <text class="code" x="76" y="215">airlock install --gui</text>
-  <text class="s" x="62" y="256">Builds the image, checks your setup,</text>
-  <text class="s" x="62" y="278">and links the command into your path.</text>
-  <text class="s" x="62" y="312">Takes a few minutes once.</text>
-
-  <path class="flow" d="M316 236 H344" marker-end="url(#arrow-step)"/>
-
-  <!-- Step 2 -->
-  <rect class="card" x="356" y="110" width="264" height="252" rx="14"/>
-  <circle class="num" cx="392" cy="150" r="22"/>
-  <text class="numtext" x="392" y="159" text-anchor="middle">2</text>
-  <text class="h" x="426" y="158">Log in</text>
-  <rect x="378" y="190" width="220" height="38" rx="8" fill="#0A1626" stroke="#5C7196" stroke-width="1.5"/>
-  <text class="code" x="392" y="215">airlock login claude</text>
-  <text class="s" x="378" y="256">Prints a link you open in your own</text>
-  <text class="s" x="378" y="278">browser. Repeat for codex and gh.</text>
-  <text class="s" x="378" y="312">Your logins survive rebuilds.</text>
-
-  <path class="flow" d="M632 236 H660" marker-end="url(#arrow-step)"/>
-
-  <!-- Step 3 -->
-  <rect class="card" x="672" y="110" width="248" height="252" rx="14"/>
-  <circle class="num" cx="708" cy="150" r="22"/>
-  <text class="numtext" x="708" y="159" text-anchor="middle">3</text>
-  <text class="h" x="742" y="158">Start work</text>
-  <rect x="694" y="190" width="204" height="38" rx="8" fill="#0A1626" stroke="#5C7196" stroke-width="1.5"/>
-  <text class="code" x="708" y="215">airlock vscode ~/git</text>
-  <text class="s" x="694" y="256">Opens VS Code with the agents</text>
-  <text class="s" x="694" y="278">already inside the container.</text>
-  <text class="s" x="694" y="312">Work as you always do.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="setup-title setup-desc">
+<title id="setup-title">Setup in three commands</title>
+<desc id="setup-desc">Install the airlock, open the sign-in link for each agent, then open VS Code on your code. Logins survive image rebuilds.</desc>
+<style>
+.panel{fill:#0E1829}.card{fill:#16223A;stroke:#5C7196;stroke-width:2}.num{fill:#4FD1E5}
+.numtext{font:700 26px system-ui,sans-serif;fill:#06202A}.h{font:700 21px system-ui,sans-serif;fill:#FFFFFF}
+.s{font:400 15px system-ui,sans-serif;fill:#BDC9DE}.code{font:400 15px "DejaVu Sans Mono",Consolas,monospace;fill:#9BE8F5}
+.flow{stroke:#4FD1E5;stroke-width:3;fill:none}
+</style>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4FD1E5"/></marker></defs>
+<rect class="panel" width="960" height="420" rx="18"/>
+<text class="h" x="40" y="56">Three commands on your computer</text>
+<text class="s" x="40" y="82">Install, sign in, then open your code.</text>
+<g id="setup-step-1">
+<rect class="card" x="40" y="110" width="264" height="264" rx="14"/>
+<circle class="num" cx="76" cy="150" r="22"/>
+<text class="numtext" x="76" y="159" text-anchor="middle">1</text>
+<text class="h" x="110" y="158">Install</text>
+<rect x="62" y="190" width="220" height="38" rx="8" fill="#0A1626" stroke="#5C7196"/>
+<text class="code" x="74" y="215">airlock install --gui</text>
+<text class="s" x="62" y="256">Builds the image and checks</text>
+<text class="s" x="62" y="278">your setup. Adds airlock</text>
+<text class="s" x="62" y="300">to your command path.</text>
+<text class="s" x="62" y="342">A few minutes, once.</text>
+</g>
+<path class="flow" d="M314 236H338" marker-end="url(#arrow-step)"/>
+<g id="setup-step-2">
+<rect class="card" x="348" y="110" width="264" height="264" rx="14"/>
+<circle class="num" cx="384" cy="150" r="22"/>
+<text class="numtext" x="384" y="159" text-anchor="middle">2</text>
+<text class="h" x="418" y="158">Log in</text>
+<rect x="370" y="190" width="220" height="38" rx="8" fill="#0A1626" stroke="#5C7196"/>
+<text class="code" x="382" y="215">airlock login claude</text>
+<text class="s" x="370" y="256">Open the sign-in link in</text>
+<text class="s" x="370" y="278">your browser. Repeat for</text>
+<text class="s" x="370" y="300">codex and gh.</text>
+<text class="s" x="370" y="342">Logins survive rebuilds.</text>
+</g>
+<path class="flow" d="M622 236H646" marker-end="url(#arrow-step)"/>
+<g id="setup-step-3">
+<rect class="card" x="656" y="110" width="264" height="264" rx="14"/>
+<circle class="num" cx="692" cy="150" r="22"/>
+<text class="numtext" x="692" y="159" text-anchor="middle">3</text>
+<text class="h" x="726" y="158">Start work</text>
+<rect x="678" y="190" width="220" height="38" rx="8" fill="#0A1626" stroke="#5C7196"/>
+<text class="code" x="690" y="215">airlock vscode ~/git</text>
+<text class="s" x="678" y="256">Opens VS Code with</text>
+<text class="s" x="678" y="278">the agents inside</text>
+<text class="s" x="678" y="300">the container.</text>
+<text class="s" x="678" y="342">Start work on your code.</text>
+</g>
 </svg>

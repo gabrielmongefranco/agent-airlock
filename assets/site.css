@@ -1,0 +1,61 @@
+/*
+This file is part of Agent Airlock™
+assets/site.css
+Author(s): Gabriel Mongefranco
+Created: 2026-12-06
+Last Modified: 2026-12-06
+Summary: Applies the selected Mount typography and installation console to the project home page.
+Notes: See README file for documentation and full license information.
+
+Copyright © 2026 Gabriel Mongefranco
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/* ### Selected identity ### */
+h1, h2 { font-family: "DejaVu Serif", Georgia, serif; }
+h1, h2, h3 { overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); line-height: 1.12; }
+.topbar-inner { padding-block: 0.4rem; }
+.topbar .btn { min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.84rem; font-weight: 600; gap: 0.35rem; }
+.topbar .btn .icon { width: 15px; height: 15px; }
+.aurora { animation: none; }
+.eyebrow { letter-spacing: 0; text-transform: none; text-align: left; }
+.btn { border-radius: 6px; min-width: 0; overflow-wrap: anywhere; }
+
+/* ### Operating system console ### */
+[hidden] { display: none !important; }
+.console-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.os-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-right: auto; }
+.os-tab { min-height: 44px; padding: 0.5rem 0.8rem; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--text); font: 600 0.9rem/1.5 system-ui, sans-serif; cursor: pointer; }
+.os-tab[aria-selected="true"] { background: var(--text); color: var(--bg); text-decoration: underline; text-underline-offset: 0.22em; }
+.os-tab:hover { border-color: var(--border); }
+.copy-button { width: 44px; height: 44px; min-width: 44px; padding: 0.6rem; border: 1px solid var(--border); border-radius: 4px; color: var(--text); background: var(--surface); cursor: pointer; }
+.copy-button svg { display: block; width: 22px; height: 22px; }
+.install-panel { padding: 1rem 0 0; }
+.install-panel + .install-panel { border-top: 1px solid var(--border); }
+.console-title { font: 700 1rem/1.5 system-ui, sans-serif; padding-inline: 1rem; margin-bottom: 0.5rem; }
+.console-hint { padding-inline: 1rem; margin-block: 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.console-hint a { display: inline-block; min-height: 24px; }
+.code-card .install-panel pre { padding-block: 0.7rem 1.2rem; }
+.install-details { padding: 0 1rem 1rem; font-size: 0.85rem; }
+.install-details summary { cursor: pointer; padding-block: 0.5rem; }
+.install-details code { overflow-wrap: anywhere; }
+.copy-status { min-height: 1.6em; }
+
+@media (max-width: 400px) {
+  .os-tab { padding-inline: 0.5rem; font-size: 0.85rem; }
+}
+@media (forced-colors: active) {
+  .os-tab[aria-selected="true"] { border: 2px solid ButtonText; }
+}

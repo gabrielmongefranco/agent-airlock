@@ -1,0 +1,25 @@
+# This file is part of Agent Airlock™
+# _data/documentation.yml
+# Author(s): Gabriel Mongefranco
+# Created: 2026-12-06
+# Last Modified: 2026-12-06
+# Summary: Defines the documentation navigation without duplicating Markdown content.
+# Notes: See README file for documentation and full license information.
+#
+# Copyright © 2026 Gabriel Mongefranco
+# Licensed under GNU FDL v1.3 or later. https://www.gnu.org/licenses/fdl-1.3.html
+
+- title: Documentation
+  url: /docs/
+- title: Architecture
+  url: /docs/architecture.html
+- title: Troubleshooting
+  url: /docs/troubleshooting.html
+- title: Implementation plan
+  url: /docs/implementation-plan.html
+- title: Pending decisions
+  url: /docs/pending-decisions.html
+- title: Branding
+  url: /docs/branding.html
+- title: Verification evidence
+  url: /docs/compliance.html
